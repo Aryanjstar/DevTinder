@@ -111,7 +111,7 @@ const userSchema = new mongoose.Schema(
 userSchema.methods.getJWT = async function () {
 	const user = this;
 
-	const secret = process.env.JWT_SECRET || "DEV@Tinder$790";
+	const secret = process.env.JWT_SECRET;
 	const token = await jwt.sign({ _id: user._id }, secret, {
 		expiresIn: "7d",
 	});

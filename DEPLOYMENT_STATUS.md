@@ -49,7 +49,7 @@
 
 **Setup Webhook:**
 - URL: `https://devtinder-backend.blackforest-8f439a36.eastus.azurecontainerapps.io/api/payment/webhook`
-- Secret: `Devtinder`
+- Secret: `<webhook-secret>`
 - Events: `payment.captured`, `payment.failed`
 
 ### 3. Update Environment Variables

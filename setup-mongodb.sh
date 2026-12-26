@@ -40,7 +40,7 @@ az containerapp update \
     DB_CONNECTION_SECRET="$MONGODB_CONNECTION" \
     PORT=8080 \
     NODE_ENV=production \
-    JWT_SECRET="devtinder-jwt-secret-prod-2025" \
+    JWT_SECRET="${JWT_SECRET:?set JWT_SECRET first}" \
     CORS_ORIGIN="$FRONTEND_URL,https://*.azurestaticapps.net"
 
 if [ $? -eq 0 ]; then

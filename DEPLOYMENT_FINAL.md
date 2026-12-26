@@ -126,7 +126,7 @@ Resources:
 ```env
 PORT=8080
 NODE_ENV=production
-JWT_SECRET=devtinder-jwt-secret-prod-2025
+JWT_SECRET=<jwt-secret>
 CORS_ORIGIN=https://black-cliff-0fbc18c0f.3.azurestaticapps.net,https://*.azurestaticapps.net
 DB_CONNECTION_SECRET=mongodb://devtinderdb2025:***@devtinderdb2025.mongo.cosmos.azure.com:10255/devtinder?ssl=true
 ```

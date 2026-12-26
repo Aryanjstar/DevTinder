@@ -5,9 +5,7 @@ async function checkUserOrder() {
 	try {
 		console.log("🔄 Connecting to database...");
 
-		const DB_CONNECTION_SECRET =
-			process.env.DB_CONNECTION_SECRET ||
-			"mongodb+srv://aryanjstar3:WY9uDHCSDf9ZJeqN@cluster0.xnxqru3.mongodb.net/devtinder?retryWrites=true&w=majority&appName=Cluster0";
+		const DB_CONNECTION_SECRET = process.env.DB_CONNECTION_SECRET;
 
 		await mongoose.connect(DB_CONNECTION_SECRET);
 		console.log("✅ Connected to database");
@@ -53,4 +51,3 @@ async function checkUserOrder() {
 	}
 }
 
-checkUserOrder();

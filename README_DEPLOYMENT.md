@@ -30,12 +30,12 @@ Azure Cosmos DB has quota restrictions, so you need to set up **FREE MongoDB Atl
 
 1. **Sign up:** https://www.mongodb.com/cloud/atlas/register (use Google)
 2. **Create FREE M0 cluster** (no credit card)
-3. **Database Access** → Add user: `devtinder` / `DevTinder2025`
+3. **Database Access** → Add user: `devtinder` / `<db-password>`
 4. **Network Access** → Allow: `0.0.0.0/0`
 5. **Connect** → Get connection string
 6. **Run:**
    ```bash
-   ./setup-mongodb.sh "mongodb+srv://devtinder:DevTinder2025@cluster0.xxxxx.mongodb.net/devtinder"
+   ./setup-mongodb.sh "mongodb+srv://devtinder:<db-password>@cluster0.xxxxx.mongodb.net/devtinder"
    ```
 
 **That's it! App will be 100% functional.**

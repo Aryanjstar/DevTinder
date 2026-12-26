@@ -39,7 +39,7 @@ az containerapp update \
     DB_CONNECTION_SECRET="your-mongodb-atlas-connection-string-here" \
     PORT=8080 \
     NODE_ENV=production \
-    JWT_SECRET="devtinder-jwt-secret-prod-2025" \
+    JWT_SECRET="<jwt-secret>" \
     CORS_ORIGIN="https://black-cliff-0fbc18c0f.3.azurestaticapps.net,https://*.azurestaticapps.net"
 ```
 
@@ -82,7 +82,7 @@ Current backend configuration:
 ```env
 PORT=8080
 NODE_ENV=production
-JWT_SECRET=devtinder-jwt-secret-prod-2025
+JWT_SECRET=<jwt-secret>
 CORS_ORIGIN=https://black-cliff-0fbc18c0f.3.azurestaticapps.net,https://*.azurestaticapps.net
 DB_CONNECTION_SECRET=(Not Set - See Database Setup Above)
 ```

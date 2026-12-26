@@ -12,12 +12,12 @@ echo "2. Sign up with Google (instant)"
 echo "3. Create FREE M0 cluster (no credit card needed)"
 echo "4. Database Access → Add User:"
 echo "   Username: devtinder"
-echo "   Password: DevTinder2025"
+echo "   Password: <db-password>"
 echo "5. Network Access → Add IP: 0.0.0.0/0 (Allow from anywhere)"
 echo "6. Database → Connect → Drivers → Copy connection string"
 echo ""
 echo "Your connection string should look like:"
-echo "mongodb+srv://devtinder:DevTinder2025@cluster0.xxxxx.mongodb.net/devtinder?retryWrites=true&w=majority"
+echo "mongodb+srv://devtinder:<db-password>@cluster0.xxxxx.mongodb.net/devtinder?retryWrites=true&w=majority"
 echo ""
 read -p "Paste your MongoDB Atlas connection string: " MONGO_URL
 
@@ -37,9 +37,9 @@ az containerapp update \
     DB_CONNECTION_SECRET="$MONGO_URL" \
     PORT=8080 \
     NODE_ENV=production \
-    JWT_SECRET="devtinder-jwt-secret-prod-2025" \
+    JWT_SECRET="${JWT_SECRET:?set JWT_SECRET first}" \
     CORS_ORIGIN="https://black-cliff-0fbc18c0f.3.azurestaticapps.net,https://*.azurestaticapps.net,https://frontend-1wrynvt18-aryanjstars-projects.vercel.app,https://*.vercel.app" \
-    RAZORPAY_WEBHOOK_SECRET="Devtinder" \
+    RAZORPAY_WEBHOOK_SECRET="${RAZORPAY_WEBHOOK_SECRET:?set RAZORPAY_WEBHOOK_SECRET first}" \
     PAYMENTS_ENABLED="true" \
     WEB_APP_URL="https://black-cliff-0fbc18c0f.3.azurestaticapps.net" \
     BACKEND_BASE_URL="https://devtinder-backend.blackforest-8f439a36.eastus.azurecontainerapps.io" 2>&1 | grep -E "(provisioningState|error)" || echo "✅ Updated!"

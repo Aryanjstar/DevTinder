@@ -19,7 +19,7 @@
    - Left menu → "Database Access"
    - Click "Add New Database User"
    - Username: `devtinder`
-   - Password: `DevTinder2025`
+   - Password: `<db-password>`
    - Click "Add User"
    
    **b) Allow Access:**
@@ -32,12 +32,12 @@
    - Left menu → "Database" → Click "Connect" on your cluster
    - Choose "Connect your application"
    - Copy the connection string
-   - Replace `<password>` with `DevTinder2025`
+   - Replace `<password>` with `<db-password>`
    - Add `/devtinder` after `.net` and before the `?`
    
    Your final string should look like:
    ```
-   mongodb+srv://devtinder:DevTinder2025@cluster0.xxxxx.mongodb.net/devtinder?retryWrites=true&w=majority
+   mongodb+srv://devtinder:<db-password>@cluster0.xxxxx.mongodb.net/devtinder?retryWrites=true&w=majority
    ```
 
 6. **Connect Your App:**
@@ -48,10 +48,10 @@
      --name devtinder-backend \
      --resource-group rg-devtinder \
      --set-env-vars \
-       DB_CONNECTION_SECRET="mongodb+srv://devtinder:DevTinder2025@cluster0.xxxxx.mongodb.net/devtinder?retryWrites=true&w=majority" \
+       DB_CONNECTION_SECRET="mongodb+srv://devtinder:<db-password>@cluster0.xxxxx.mongodb.net/devtinder?retryWrites=true&w=majority" \
        PORT=8080 \
        NODE_ENV=production \
-       JWT_SECRET="devtinder-jwt-secret-prod-2025" \
+       JWT_SECRET="<jwt-secret>" \
        CORS_ORIGIN="https://black-cliff-0fbc18c0f.3.azurestaticapps.net,https://*.azurestaticapps.net"
    ```
    
